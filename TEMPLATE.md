@@ -26,7 +26,7 @@ Generated: `GHOSTFOLIO_ADMIN_TOKEN` (48), `ACCESS_TOKEN_SALT`, `JWT_SECRET_KEY` 
 
 | Service | Idle RAM | Typical |
 |---|---|---|
-| Ghostfolio | ~0.3 GB | 0.3–0.7 GB |
+| Ghostfolio | 0.41 GB measured | 0.4–0.8 GB |
 | Postgres | ~0.08 GB | 0.1–0.3 GB |
 | Redis | ~0.01 GB | — |
 

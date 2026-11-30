@@ -4,12 +4,13 @@
 // same as its own createAccessToken().
 const { createHmac, randomBytes } = require('node:crypto');
 const { PrismaClient } = require('@prisma/client');
+const { PrismaPg } = require('@prisma/adapter-pg');
 
 const log = (m) => console.log(`railway-bootstrap: ${m}`);
 const VERSION_KEY = 'RAILWAY_ADMIN_TOKEN_VERSION';
 
 async function main() {
-  const prisma = new PrismaClient();
+  const prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }) });
   const salt = process.env.ACCESS_TOKEN_SALT || '';
   let token = process.env.GHOSTFOLIO_ADMIN_TOKEN || '';
   const version = String(process.env.GHOSTFOLIO_ADMIN_TOKEN_VERSION || '1');

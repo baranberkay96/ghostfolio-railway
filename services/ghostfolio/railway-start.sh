@@ -12,7 +12,13 @@ until npx prisma migrate deploy; do
   sleep 5
 done
 npx prisma db seed || log "seed failed (non-fatal)"
-node railway-bootstrap.js || log "admin bootstrap failed (sign-up stays as configured)"
+# Fail closed (STANDARD 8.37): never serve before the admin exists and sign-up is closed.
+i=0
+until node railway-bootstrap.js; do
+  i=$((i + 1))
+  [ $i -ge 10 ] && { log "admin bootstrap failed; not starting Ghostfolio (Railway restarts the service)"; exit 1; }
+  sleep 5
+done
 unset GHOSTFOLIO_ADMIN_TOKEN
 log "starting Ghostfolio"
 exec node main
